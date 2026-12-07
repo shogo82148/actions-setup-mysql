@@ -47,7 +47,7 @@
     "eslint": "^10.16.0",
     "jest": "^30.5.2",
     "jest-circus": "^30.0.5",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
     "rollup": "^4.69.1",
     "ts-jest": "^29.4.15",
