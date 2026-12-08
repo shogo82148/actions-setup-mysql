@@ -18,7 +18,7 @@ workflows:
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'shogo82148/actions-setup-perl@v1.44.4'
+        - 'shogo82148/actions-setup-perl@v1.44.6'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -50,8 +50,8 @@ dependencies:
         commit: 'sha1-6dad10dc50476699ad1ddbbb19bf55d36f311a39'
         owner_id: 48765237
         repo_id: 210385198
-    'shogo82148/actions-setup-perl@v1.44.4':
-        ref: 'v1.44.4'
-        commit: 'sha1-3b59bd33efdae98406a9bc4b75a4aa041e11993a'
+    'shogo82148/actions-setup-perl@v1.44.6':
+        ref: 'v1.44.6'
+        commit: 'sha1-5ea674d4659deeadfc66a192e90a239404c012f2'
         owner_id: 1157344
         repo_id: 205511355
