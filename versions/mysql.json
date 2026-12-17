@@ -3,6 +3,78 @@
     "arch": "arm64",
     "distribution": "mysql",
     "os": "darwin",
+    "sha256": "b0a13c3c1dddf8c3bfac920758931732a7f0adf1336b4798def1168677380581",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-darwin-arm64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "darwin",
+    "sha256": "de4735f85c2df91937070157995ab7ba71888c37fbd8eee95b8194da277ee913",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-darwin-x64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "fb4bce52b43806a5d6df9cb2f2b5632b52b9c6ffa7781adc88029814c10eac9a",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-22.04-arm64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "0a62faa4b907f4c542cd469c3dc0e8769d688c5412c9fb18bf145baecc75344c",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-22.04-x64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "7576837bf6dc33b515b98e3fa749a432b5d340beec0c178382d043a71cbbb774",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-24.04-arm64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "0ecac6732899cdd2f4ab847fda65f380708e412a15f543c1131a3df3af58d119",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-24.04-x64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "d0ad38a4544d3ff9f890cd6cb97f95f3792bb3fc8bb5617596debebd4f6d2904",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-26.04-arm64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "0f412876ef9aa53ea384bd1b5a9fe6c84b8090849d1c2685267e2dce89236ed1",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-ubuntu-26.04-x64.tar.zstd",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "win32",
+    "sha256": "b95256b9d5e45b3981f5823c2a29f3b5747ad01df6e3a6ed98fd7ff165b8a0a6",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0.1-20261126054721/mysql-26.10.0.1-win32-x64.zip",
+    "version": "26.10.0.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "darwin",
     "sha256": "dd610606690da9c636c3baec092ce5a901d2712a7aacebfb11b5788e660504a2",
     "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.10.0-20261020132501/mysql-26.10.0-darwin-arm64.tar.zstd",
     "version": "26.10.0"
@@ -142,6 +214,78 @@
     "sha256": "286640526d9488ba0ccab38a0a19486f1c1ab499f8bf4629faa44614e849ec2e",
     "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-26.7.0-20260729055016/mysql-26.7.0-win32-x64.zip",
     "version": "26.7.0"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "darwin",
+    "sha256": "dc31a9d8c9472fcdf864d24ef18b6cec9ac4f10f1f2cfebf784ae9ee6bab8a48",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-darwin-arm64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "darwin",
+    "sha256": "54e52e2eba2593268d9d91a858d314452f9cd56f4b757b15dd68560868af5e23",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-darwin-x64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "a26470d50f719dcd9836a0f415d87c60b886df673387ab9ba7cbfbe543057dfb",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-22.04-arm64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "1ba90269015a9e475e4cb3951c3883f6b0043bd836df9d1dcd6e100c4b021615",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-22.04-x64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "d96cb2a5fc1afc623c6b3004cd31ed6364ed443c30c43197be03051ab6e0d664",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-24.04-arm64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "7adb3581c8ae470909eb45474f4faee241221abbe05cfc596299a93fee3ea467",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-24.04-x64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "9586248a7896a0723a7c27f617e5119c9c04b87e7b52cd78b9c0175a0e913821",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-26.04-arm64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "a4859d56d3dc247c95b5d96bfbbe1281861b2f4b3886c564e61bcfa1bd9b82ff",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-ubuntu-26.04-x64.tar.zstd",
+    "version": "9.7.4.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "win32",
+    "sha256": "57229e5b4b4e530cd6ef2d9e3e004aa2b1998a6a95d2dafd97d8406b4de35029",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.7.4.1-20261126054721/mysql-9.7.4.1-win32-x64.zip",
+    "version": "9.7.4.1"
   },
   {
     "arch": "arm64",
@@ -934,6 +1078,78 @@
     "sha256": "d0e2e4a20aa1795c5bd1e7edd4f136f9e05d65d2643a193b7c2e468fd0ee76ef",
     "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-9.0.1-20251026124408/mysql-9.0.1-win32-x64.zip",
     "version": "9.0.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "darwin",
+    "sha256": "49033c90fdc454a87d5b53608aaf13542c9c7151643ce76de9e5e2d71347b0ce",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-darwin-arm64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "darwin",
+    "sha256": "1fc28725679341bf0e537ec4bfcfbfb59b762994f0cdde4ccef0367f5d59d6ca",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-darwin-x64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "0e04163074ae47254348142da9a3191db76070c6654122ca0cbd865171fe298c",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-22.04-arm64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-22.04",
+    "sha256": "a3ef98dafc63c8bf5cf5c804061e7ceed95d6dcc489b11576b2b55e7cd967f20",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-22.04-x64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "4738ed68e78f6a24c90b061601f71f05082983e4c3aeaef94ba5ef8157e98aca",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-24.04-arm64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-24.04",
+    "sha256": "cd9a1a39206922ca4ee1a3092161a3f521220a95e12cc6d2f029b6f2871c5e5d",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-24.04-x64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "arm64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "8b2db8c5f98e0da8b10c40bb00fc054a681750876025bf2db0128692e7e293a1",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-26.04-arm64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "ubuntu-26.04",
+    "sha256": "0ee9c8021ab3c896c85a25c1f8edd9cc458f35c02a6f014f3e8f5d266f4bebd6",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-ubuntu-26.04-x64.tar.zstd",
+    "version": "8.4.13.1"
+  },
+  {
+    "arch": "x64",
+    "distribution": "mysql",
+    "os": "win32",
+    "sha256": "782bef5e5db94c40f24cc5c1859e007fa2994470bab420de489142da0b22492c",
+    "url": "https://github.com/shogo82148/build-mysql/releases/download/mysql-8.4.13.1-20261126054721/mysql-8.4.13.1-win32-x64.zip",
+    "version": "8.4.13.1"
   },
   {
     "arch": "arm64",
