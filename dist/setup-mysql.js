@@ -39239,19 +39239,33 @@ function matchVersion(available, requested) {
     const base = m ? m[1] : available;
     return semverExports.satisfies(base, requested);
 }
-// toCacheKey converts the version into a key for the tool cache.
-// @actions/tool-cache accepts only valid semver versions, so four-part versions (e.g. 26.10.0.1)
-// are converted into semver prerelease form (e.g. 26.10.0-1).
-// Three-part versions are returned unchanged.
-function toCacheKey(version) {
-    const m = /^(\d+\.\d+\.\d+)\.(\d+)$/.exec(version);
-    return m ? `${m[1]}-${m[2]}` : version;
+// findCachedTool finds the tool in the tool cache.
+// tc.find rejects four-part versions (e.g. 26.10.0.1) because semver can't parse them,
+// so the cache directory is checked directly in that case.
+// Note that the cache directory must be named by the four-part version as it is,
+// because binaries such as openssl refer to files under that path.
+function findCachedTool(toolName, version, arch = os.arch()) {
+    if (!fourPartVersion.test(version)) {
+        return find(toolName, version, arch);
+    }
+    const cacheDirectory = process.env["RUNNER_TOOL_CACHE"] || "";
+    if (!cacheDirectory) {
+        return "";
+    }
+    const cachePath = path.join(cacheDirectory, toolName, version, arch);
+    debug(`checking cache: ${cachePath}`);
+    if (fs.existsSync(cachePath) && fs.existsSync(`${cachePath}.complete`)) {
+        debug(`Found tool in cache ${toolName} ${version} ${arch}`);
+        return cachePath;
+    }
+    debug(`Unable to find tool in cache ${toolName} ${version} ${arch}`);
+    return "";
 }
 async function getMySQL(distribution, version, githubToken) {
     const selected = determineVersion(distribution, version);
     // check cache
     let toolPath;
-    toolPath = find(selected.distribution, toCacheKey(selected.version));
+    toolPath = findCachedTool(selected.distribution, selected.version);
     if (!toolPath) {
         // download, extract, cache
         toolPath = await acquireMySQL(selected);
@@ -39295,7 +39309,7 @@ async function acquireMySQL(version) {
     const extPath = version.url.endsWith(".zip")
         ? await extractZip(downloadPath)
         : await extractTar(downloadPath, "", ["--use-compress-program", "zstd -d --long=30", "-x"]);
-    return await cacheDir(extPath, version.distribution, toCacheKey(version.version));
+    return await cacheDir(extPath, version.distribution, version.version);
 }
 async function calculateDigest(filename, algorithm) {
     const hash = await new Promise((resolve, reject) => {

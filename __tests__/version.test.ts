@@ -6,7 +6,7 @@ const cacheRoot = fs.mkdtempSync(path.join(os.tmpdir(), "setup-mysql-cache-"));
 process.env["RUNNER_TOOL_CACHE"] = cacheRoot;
 
 import * as tc from "@actions/tool-cache";
-import { matchVersion, toCacheKey } from "../src/installer.js";
+import { findCachedTool, matchVersion } from "../src/installer.js";
 
 describe("matchVersion", () => {
   it.each([
@@ -32,30 +32,31 @@ describe("matchVersion", () => {
   });
 });
 
-describe("toCacheKey", () => {
-  it.each([
-    ["8.4.13", "8.4.13"],
-    ["26.10.0.1", "26.10.0-1"],
-  ])("toCacheKey(%s) = %s", (version, expected) => {
-    expect(toCacheKey(version)).toBe(expected);
-  });
-
+describe("findCachedTool", () => {
   afterAll(() => {
     fs.rmSync(cacheRoot, { recursive: true, force: true });
   });
 
-  it("can be found in the tool cache", async () => {
+  it("finds four-part and three-part versions in the tool cache", async () => {
+    expect(findCachedTool("mysql", "26.10.0.1")).toBe("");
+
     const src = fs.mkdtempSync(path.join(os.tmpdir(), "setup-mysql-src-"));
     try {
       fs.writeFileSync(path.join(src, "dummy"), "");
-      await tc.cacheDir(src, "mysql", toCacheKey("26.10.0.1"));
-      await tc.cacheDir(src, "mysql", toCacheKey("26.10.0"));
-      expect(tc.find("mysql", toCacheKey("26.10.0.1"))).toBe(
-        path.join(cacheRoot, "mysql", "26.10.0-1", os.arch()),
+      // the cache directory must be named by the four-part version as it is.
+      expect(await tc.cacheDir(src, "mysql", "26.10.0.1")).toBe(
+        path.join(cacheRoot, "mysql", "26.10.0.1", os.arch()),
       );
-      expect(tc.find("mysql", toCacheKey("26.10.0"))).toBe(
+      expect(await tc.cacheDir(src, "mysql", "26.10.0")).toBe(
         path.join(cacheRoot, "mysql", "26.10.0", os.arch()),
       );
+      expect(findCachedTool("mysql", "26.10.0.1")).toBe(
+        path.join(cacheRoot, "mysql", "26.10.0.1", os.arch()),
+      );
+      expect(findCachedTool("mysql", "26.10.0")).toBe(
+        path.join(cacheRoot, "mysql", "26.10.0", os.arch()),
+      );
+      expect(findCachedTool("mysql", "26.10.0.2")).toBe("");
     } finally {
       fs.rmSync(src, { recursive: true, force: true });
     }

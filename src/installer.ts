@@ -62,13 +62,31 @@ export function matchVersion(available: string, requested: string): boolean {
   return semver.satisfies(base, requested);
 }
 
-// toCacheKey converts the version into a key for the tool cache.
-// @actions/tool-cache accepts only valid semver versions, so four-part versions (e.g. 26.10.0.1)
-// are converted into semver prerelease form (e.g. 26.10.0-1).
-// Three-part versions are returned unchanged.
-export function toCacheKey(version: string): string {
-  const m = /^(\d+\.\d+\.\d+)\.(\d+)$/.exec(version);
-  return m ? `${m[1]}-${m[2]}` : version;
+// findCachedTool finds the tool in the tool cache.
+// tc.find rejects four-part versions (e.g. 26.10.0.1) because semver can't parse them,
+// so the cache directory is checked directly in that case.
+// Note that the cache directory must be named by the four-part version as it is,
+// because binaries such as openssl refer to files under that path.
+export function findCachedTool(
+  toolName: string,
+  version: string,
+  arch: string = os.arch(),
+): string {
+  if (!fourPartVersion.test(version)) {
+    return tc.find(toolName, version, arch);
+  }
+  const cacheDirectory = process.env["RUNNER_TOOL_CACHE"] || "";
+  if (!cacheDirectory) {
+    return "";
+  }
+  const cachePath = path.join(cacheDirectory, toolName, version, arch);
+  core.debug(`checking cache: ${cachePath}`);
+  if (fs.existsSync(cachePath) && fs.existsSync(`${cachePath}.complete`)) {
+    core.debug(`Found tool in cache ${toolName} ${version} ${arch}`);
+    return cachePath;
+  }
+  core.debug(`Unable to find tool in cache ${toolName} ${version} ${arch}`);
+  return "";
 }
 
 export async function getMySQL(
@@ -80,7 +98,7 @@ export async function getMySQL(
 
   // check cache
   let toolPath: string;
-  toolPath = tc.find(selected.distribution, toCacheKey(selected.version));
+  toolPath = findCachedTool(selected.distribution, selected.version);
 
   if (!toolPath) {
     // download, extract, cache
@@ -132,7 +150,7 @@ async function acquireMySQL(version: Version): Promise<string> {
     ? await tc.extractZip(downloadPath)
     : await tc.extractTar(downloadPath, "", ["--use-compress-program", "zstd -d --long=30", "-x"]);
 
-  return await tc.cacheDir(extPath, version.distribution, toCacheKey(version.version));
+  return await tc.cacheDir(extPath, version.distribution, version.version);
 }
 
 async function calculateDigest(filename: string, algorithm: string): Promise<string> {
