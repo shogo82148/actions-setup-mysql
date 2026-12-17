@@ -40,12 +40,53 @@ function determineVersion(distribution: string, version: string): Version {
     if (
       v.arch == osArch &&
       (v.os == osPlat || v.os == virtualEnv) &&
-      semver.satisfies(v.version, version)
+      matchVersion(v.version, version)
     ) {
       return v;
     }
   }
   throw new Error("unable to get latest version");
+}
+
+const fourPartVersion = /^(\d+\.\d+\.\d+)\.\d+$/;
+
+// matchVersion reports whether the available version satisfies the requested version range.
+// MySQL may have four-part versions (e.g. 8.4.13.1) that semver can't parse.
+// A four-part request must match exactly; otherwise the first three parts are compared using semver.
+export function matchVersion(available: string, requested: string): boolean {
+  if (fourPartVersion.test(requested)) {
+    return available === requested;
+  }
+  const m = fourPartVersion.exec(available);
+  const base = m ? m[1] : available;
+  return semver.satisfies(base, requested);
+}
+
+// findCachedTool finds the tool in the tool cache.
+// tc.find rejects four-part versions (e.g. 26.10.0.1) because semver can't parse them,
+// so the cache directory is checked directly in that case.
+// Note that the cache directory must be named by the four-part version as it is,
+// because binaries such as openssl refer to files under that path.
+export function findCachedTool(
+  toolName: string,
+  version: string,
+  arch: string = os.arch(),
+): string {
+  if (!fourPartVersion.test(version)) {
+    return tc.find(toolName, version, arch);
+  }
+  const cacheDirectory = process.env["RUNNER_TOOL_CACHE"] || "";
+  if (!cacheDirectory) {
+    return "";
+  }
+  const cachePath = path.join(cacheDirectory, toolName, version, arch);
+  core.debug(`checking cache: ${cachePath}`);
+  if (fs.existsSync(cachePath) && fs.existsSync(`${cachePath}.complete`)) {
+    core.debug(`Found tool in cache ${toolName} ${version} ${arch}`);
+    return cachePath;
+  }
+  core.debug(`Unable to find tool in cache ${toolName} ${version} ${arch}`);
+  return "";
 }
 
 export async function getMySQL(
@@ -57,7 +98,7 @@ export async function getMySQL(
 
   // check cache
   let toolPath: string;
-  toolPath = tc.find(selected.distribution, selected.version);
+  toolPath = findCachedTool(selected.distribution, selected.version);
 
   if (!toolPath) {
     // download, extract, cache
