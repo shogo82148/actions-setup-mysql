@@ -62,6 +62,15 @@ export function matchVersion(available: string, requested: string): boolean {
   return semver.satisfies(base, requested);
 }
 
+// toCacheKey converts the version into a key for the tool cache.
+// @actions/tool-cache accepts only valid semver versions, so four-part versions (e.g. 26.10.0.1)
+// are converted into semver prerelease form (e.g. 26.10.0-1).
+// Three-part versions are returned unchanged.
+export function toCacheKey(version: string): string {
+  const m = /^(\d+\.\d+\.\d+)\.(\d+)$/.exec(version);
+  return m ? `${m[1]}-${m[2]}` : version;
+}
+
 export async function getMySQL(
   distribution: string,
   version: string,
@@ -71,7 +80,7 @@ export async function getMySQL(
 
   // check cache
   let toolPath: string;
-  toolPath = tc.find(selected.distribution, selected.version);
+  toolPath = tc.find(selected.distribution, toCacheKey(selected.version));
 
   if (!toolPath) {
     // download, extract, cache
@@ -123,7 +132,7 @@ async function acquireMySQL(version: Version): Promise<string> {
     ? await tc.extractZip(downloadPath)
     : await tc.extractTar(downloadPath, "", ["--use-compress-program", "zstd -d --long=30", "-x"]);
 
-  return await tc.cacheDir(extPath, version.distribution, version.version);
+  return await tc.cacheDir(extPath, version.distribution, toCacheKey(version.version));
 }
 
 async function calculateDigest(filename: string, algorithm: string): Promise<string> {

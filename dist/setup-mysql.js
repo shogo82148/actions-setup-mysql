@@ -39239,11 +39239,19 @@ function matchVersion(available, requested) {
     const base = m ? m[1] : available;
     return semverExports.satisfies(base, requested);
 }
+// toCacheKey converts the version into a key for the tool cache.
+// @actions/tool-cache accepts only valid semver versions, so four-part versions (e.g. 26.10.0.1)
+// are converted into semver prerelease form (e.g. 26.10.0-1).
+// Three-part versions are returned unchanged.
+function toCacheKey(version) {
+    const m = /^(\d+\.\d+\.\d+)\.(\d+)$/.exec(version);
+    return m ? `${m[1]}-${m[2]}` : version;
+}
 async function getMySQL(distribution, version, githubToken) {
     const selected = determineVersion(distribution, version);
     // check cache
     let toolPath;
-    toolPath = find(selected.distribution, selected.version);
+    toolPath = find(selected.distribution, toCacheKey(selected.version));
     if (!toolPath) {
         // download, extract, cache
         toolPath = await acquireMySQL(selected);
@@ -39287,7 +39295,7 @@ async function acquireMySQL(version) {
     const extPath = version.url.endsWith(".zip")
         ? await extractZip(downloadPath)
         : await extractTar(downloadPath, "", ["--use-compress-program", "zstd -d --long=30", "-x"]);
-    return await cacheDir(extPath, version.distribution, version.version);
+    return await cacheDir(extPath, version.distribution, toCacheKey(version.version));
 }
 async function calculateDigest(filename, algorithm) {
     const hash = await new Promise((resolve, reject) => {
