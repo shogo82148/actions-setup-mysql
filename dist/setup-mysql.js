@@ -39221,11 +39221,23 @@ function determineVersion(distribution, version) {
     for (const v of availableVersions) {
         if (v.arch == osArch &&
             (v.os == osPlat || v.os == virtualEnv) &&
-            semverExports.satisfies(v.version, version)) {
+            matchVersion(v.version, version)) {
             return v;
         }
     }
     throw new Error("unable to get latest version");
+}
+const fourPartVersion = /^(\d+\.\d+\.\d+)\.\d+$/;
+// matchVersion reports whether the available version satisfies the requested version range.
+// MySQL may have four-part versions (e.g. 8.4.13.1) that semver can't parse.
+// A four-part request must match exactly; otherwise the first three parts are compared using semver.
+function matchVersion(available, requested) {
+    if (fourPartVersion.test(requested)) {
+        return available === requested;
+    }
+    const m = fourPartVersion.exec(available);
+    const base = m ? m[1] : available;
+    return semverExports.satisfies(base, requested);
 }
 async function getMySQL(distribution, version, githubToken) {
     const selected = determineVersion(distribution, version);

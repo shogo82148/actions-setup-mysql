@@ -40,12 +40,26 @@ function determineVersion(distribution: string, version: string): Version {
     if (
       v.arch == osArch &&
       (v.os == osPlat || v.os == virtualEnv) &&
-      semver.satisfies(v.version, version)
+      matchVersion(v.version, version)
     ) {
       return v;
     }
   }
   throw new Error("unable to get latest version");
+}
+
+const fourPartVersion = /^(\d+\.\d+\.\d+)\.\d+$/;
+
+// matchVersion reports whether the available version satisfies the requested version range.
+// MySQL may have four-part versions (e.g. 8.4.13.1) that semver can't parse.
+// A four-part request must match exactly; otherwise the first three parts are compared using semver.
+export function matchVersion(available: string, requested: string): boolean {
+  if (fourPartVersion.test(requested)) {
+    return available === requested;
+  }
+  const m = fourPartVersion.exec(available);
+  const base = m ? m[1] : available;
+  return semver.satisfies(base, requested);
 }
 
 export async function getMySQL(
