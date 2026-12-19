@@ -48,7 +48,7 @@
     "jest": "^30.5.2",
     "jest-circus": "^30.0.5",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "rollup": "^4.70.2",
     "ts-jest": "^29.4.15",
     "ts-jest-resolver": "^2.0.1",
